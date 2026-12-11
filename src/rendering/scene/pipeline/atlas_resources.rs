@@ -14,6 +14,7 @@ impl ScenePipeline {
             &self.near_tex,
             &self.far_tex,
             &self.preview_tex,
+            &self.still_tex,
             &self.sampler,
         );
     }
@@ -60,6 +61,7 @@ impl ScenePipeline {
             &self.near_tex,
             &self.far_tex,
             &self.preview_tex,
+            &self.still_tex,
             &self.sampler,
         );
         self.sandy_bind = None;

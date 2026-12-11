@@ -9,10 +9,11 @@ pub enum Mode {
     Sandy,
     Hand,
     Collection,
+    Wheel,
 }
 
 impl Mode {
-    pub const ALL: [Self; 7] = [
+    pub const ALL: [Self; 8] = [
         Self::Slices,
         Self::Depth,
         Self::Hex,
@@ -20,6 +21,7 @@ impl Mode {
         Self::Sandy,
         Self::Hand,
         Self::Collection,
+        Self::Wheel,
     ];
 
     pub fn try_from_key(value: &str) -> Option<Self> {
@@ -31,6 +33,7 @@ impl Mode {
             "sandy" | "nova" => Some(Self::Sandy),
             "hand" => Some(Self::Hand),
             "collection" => Some(Self::Collection),
+            "wheel" => Some(Self::Wheel),
             _ => None,
         }
     }
@@ -48,12 +51,13 @@ impl Mode {
             Self::Sandy => "sandy",
             Self::Hand => "hand",
             Self::Collection => "collection",
+            Self::Wheel => "wheel",
         }
     }
 
     pub const fn corners(self) -> Option<&'static CornerKeys> {
         match self {
-            Self::Slices | Self::Sandy => Some(&corners::SLICES),
+            Self::Slices | Self::Sandy | Self::Wheel => Some(&corners::SLICES),
             Self::Depth => Some(&corners::DEPTH),
             Self::Grid => Some(&corners::GRID),
             Self::Hand => Some(&corners::HAND),

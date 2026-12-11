@@ -10,6 +10,7 @@ struct Globals {
 @group(0) @binding(2) var far_tex: texture_2d_array<f32>;
 @group(0) @binding(3) var samp: sampler;
 @group(0) @binding(4) var preview_tex: texture_2d<f32>;
+@group(0) @binding(5) var still_tex: texture_2d<f32>;
 
 struct Instance {
     @location(0) rect: vec4<f32>,
@@ -55,6 +56,7 @@ const BACKFACE: u32 = 32768u;
 const MUTED: u32 = 65536u;
 const UNFRAMED_RECT: u32 = 131072u;
 const CHAMFER: u32 = 262144u;
+const WEDGE: u32 = 524288u;
 
 @vertex
 fn vs_main(@builtin(vertex_index) vi: u32, inst: Instance) -> VsOut {
@@ -288,6 +290,9 @@ fn sample_card(in: VsOut, norm: vec2<f32>) -> vec3<f32> {
     if (in.misc.x == 3u) {
         return textureSampleLevel(preview_tex, samp, uv, 0.0).rgb;
     }
+    if (in.misc.x == 4u) {
+        return textureSampleLevel(still_tex, samp, uv, 0.0).rgb;
+    }
     return textureSampleLevel(far_tex, samp, uv, in.misc.y, 0.0).rgb;
 }
 
@@ -510,6 +515,20 @@ fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
     let border_w = in.params.y;
     let opacity = in.params.z;
     let fade = in.params.w;
+    if ((in.misc.w & WEDGE) != 0u) {
+        let apex = in.quad_l.xy;
+        let a0 = in.quad_l.z;
+        let span = max(in.quad_l.w - a0, 1.0e-4);
+        let rel = in.world - apex;
+        let tau = 6.2831853;
+        var ang = atan2(rel.y, rel.x) - a0;
+        ang = ang - floor(ang / tau) * tau;
+        let r = max(length(rel), 1.0);
+        let edge = min(ang, span - ang) * r;
+        if (ang <= 0.0 || ang >= span || edge < 0.75) {
+            discard;
+        }
+    }
     if ((in.misc.w & 64u) == 64u) {
         let blur = max(border_w, 1.0);
         let he = max(in.half_ext - vec2(blur * 0.8), vec2(1.0));
@@ -608,6 +627,8 @@ fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
                 tex = textureSample(near_tex, samp, uv, in.misc.y);
             } else if (in.misc.x == 3u) {
                 tex = textureSample(preview_tex, samp, uv);
+            } else if (in.misc.x == 4u) {
+                tex = textureSample(still_tex, samp, uv);
             } else {
                 tex = textureSample(far_tex, samp, uv, in.misc.y);
             }

@@ -450,6 +450,7 @@ fn write_atlas_tile(queue: &wgpu::Queue, pipeline: &ScenePipeline, up: &Upload) 
     let tex = match up.tier {
         3 => &pipeline.preview_tex,
         4 => &pipeline.preview_out_tex,
+        6 => &pipeline.still_tex,
         _ => &pipeline.far_tex,
     };
     let (bytes_per_row, rows_per_image) =

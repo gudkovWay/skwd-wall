@@ -110,6 +110,7 @@ pub struct ScenePipeline {
     pub(super) far_tex: wgpu::Texture,
     pub(super) preview_tex: wgpu::Texture,
     pub(super) preview_out_tex: wgpu::Texture,
+    pub(super) still_tex: wgpu::Texture,
     pub(super) out_copy: bool,
     pub(super) near_format: wgpu::TextureFormat,
     pub(super) far_format: wgpu::TextureFormat,

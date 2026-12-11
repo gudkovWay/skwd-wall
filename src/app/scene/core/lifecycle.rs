@@ -446,7 +446,7 @@ impl SceneCore {
             Mode::Slices => self.sp_target.topology_differs(&sp),
             Mode::Grid => self.gp_target.topology_differs(&gp),
             Mode::Hex => self.hp_target.topology_differs(&hp),
-            Mode::Sandy | Mode::Hand | Mode::Depth | Mode::Collection => false,
+            Mode::Sandy | Mode::Hand | Mode::Depth | Mode::Collection | Mode::Wheel => false,
         };
         if animate && topology_changed {
             self.begin_transition(0, [0.5, 0.5]);

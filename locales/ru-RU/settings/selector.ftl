@@ -280,6 +280,7 @@ settings-selector-depth-desc = Карточки уменьшаются к кра
 settings-selector-parallax-label = Параллакс изображения
 settings-selector-parallax-desc = Смещает изображение внутри каждой карточки, пока она движется по области просмотра. Изображение продолжает двигаться и через видимые края.
 settings-selector-mode-collection = Коллекция
+settings-selector-mode-wheel = Колесо
 settings-selector-collection-desc = Листайте наклонённую стопку колёсиком или стрелками. Нажмите на карточку, чтобы увеличить её; нажмите ещё раз или Escape, чтобы вернуться. Enter применяет обои. Правая кнопка мыши открывает сведения.
 
 settings-selector-depth-height-label = Высота карточки

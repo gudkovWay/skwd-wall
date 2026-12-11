@@ -19,6 +19,7 @@ mod view_hand;
 mod view_hex;
 mod view_sandy;
 mod view_slices;
+mod view_wheel;
 
 pub(crate) use model::{RebuildCtx, SceneCore};
 

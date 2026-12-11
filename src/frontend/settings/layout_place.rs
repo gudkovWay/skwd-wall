@@ -583,7 +583,7 @@ const GATED: [(&str, &str); 6] = [
 
 fn parts(mode: Mode) -> &'static [Part] {
     match mode {
-        Mode::Slices => &SLICES,
+        Mode::Slices | Mode::Wheel => &SLICES,
         Mode::Hand => &HAND,
         Mode::Sandy => &SANDY,
         Mode::Hex => &HEX,
@@ -941,7 +941,7 @@ fn placement(mode: Mode, pool: &mut Vec<Row>) -> Section {
         Mode::Grid => Some(&WALL_PAD),
         Mode::Sandy => Some(&SANDY_PAD),
         Mode::Hand => Some(&HAND_PAD),
-        Mode::Depth | Mode::Collection => None,
+        Mode::Depth | Mode::Collection | Mode::Wheel => None,
     };
     let name = mode_label(mode);
     let mut left = match spec {
@@ -1002,6 +1002,7 @@ fn mode_label(mode: Mode) -> &'static str {
         Mode::Hand => "settings-selector-mode-hand",
         Mode::Depth => "settings-selector-mode-depth",
         Mode::Collection => "settings-selector-mode-collection",
+        Mode::Wheel => "settings-selector-mode-wheel",
     })
 }
 

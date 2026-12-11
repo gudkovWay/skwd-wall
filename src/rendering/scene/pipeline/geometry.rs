@@ -9,6 +9,9 @@ pub const BACKDROP: u32 = 16384;
 pub const BACKFACE: u32 = 32768;
 pub const MUTED: u32 = 65_536;
 pub const UNFRAMED_RECT: u32 = 131_072;
+/// Cuts the card to an angular sector around a pivot: `quad_l` carries the pivot and the two
+/// angles in radians, `quad_a.x` the edge width in pixels.
+pub const WEDGE: u32 = 524_288;
 
 pub(crate) fn sandy_video_in(progress: f32, live: bool) -> f32 {
     if !live {
@@ -82,6 +85,11 @@ pub(super) fn scale_instances(
             {
                 *value *= surface_scale;
             }
+        }
+        if instance.misc[3] & WEDGE != 0 {
+            // the pivot is in surface pixels; the two angles after it must not be scaled
+            instance.quad_l[0] *= surface_scale;
+            instance.quad_l[1] *= surface_scale;
         }
     }
     Cow::Owned(scaled)

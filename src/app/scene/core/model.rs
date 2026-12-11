@@ -1,5 +1,6 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
+use std::sync::atomic::AtomicUsize;
 use std::time::Instant;
 
 use crate::contracts::preview::UploadQueue;
@@ -61,6 +62,12 @@ pub struct SceneCore {
     pub(super) filter_bar_footprint: Option<(bool, f32, f32)>,
     pub(super) reading_rtl: bool,
     pub(super) preview_state: PreviewState,
+    /// Store index whose full-size still is in the still texture; modes that show one card across
+    /// the screen sample it instead of the preview-sized atlas.
+    pub(super) still_slot: Option<usize>,
+    pub(super) still_pending: Option<usize>,
+    pub(super) still_failed: Option<usize>,
+    pub(super) still_ready: Arc<AtomicUsize>,
 }
 
 pub(super) struct SceneMotionState {
@@ -418,6 +425,10 @@ impl SceneCore {
             filter_bar_footprint: None,
             reading_rtl: false,
             preview_state: PreviewState::new(),
+            still_slot: None,
+            still_pending: None,
+            still_failed: None,
+            still_ready: Arc::new(AtomicUsize::new(0)),
         };
         scene.retime_shared_motion();
         scene

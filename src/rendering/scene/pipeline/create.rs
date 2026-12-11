@@ -3,7 +3,9 @@ use iced::widget::shader::Pipeline;
 use super::super::atlas;
 use super::model::{BrowserScenePipeline, Globals, ScenePipeline, ThumbFormat};
 use super::sandy_resources::{make_sandy_blit_layout, make_sandy_layout, make_sandy_uniform};
-use super::textures::{make_array_texture, make_near_texture, make_preview_texture};
+use super::textures::{
+    make_array_texture, make_near_texture, make_preview_texture, make_still_texture,
+};
 use super::transition_resources::{make_transition_layout, make_transition_uniform};
 use crate::contracts::rendering::InstanceRaw;
 
@@ -78,6 +80,16 @@ impl ScenePipeline {
                     },
                     count: None,
                 },
+                wgpu::BindGroupLayoutEntry {
+                    binding: 5,
+                    visibility: wgpu::ShaderStages::FRAGMENT,
+                    ty: wgpu::BindingType::Texture {
+                        sample_type: wgpu::TextureSampleType::Float { filterable: true },
+                        view_dimension: wgpu::TextureViewDimension::D2,
+                        multisampled: false,
+                    },
+                    count: None,
+                },
             ],
         });
 
@@ -131,6 +143,7 @@ impl ScenePipeline {
             "skwd preview out",
             wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
         );
+        let still_tex = make_still_texture(device, wgpu::TextureFormat::Rgba8UnormSrgb);
 
         let bind_group = Self::build_bind_group(
             device,
@@ -139,6 +152,7 @@ impl ScenePipeline {
             &near_tex,
             &far_tex,
             &preview_tex,
+            &still_tex,
             &sampler,
         );
 
@@ -226,6 +240,7 @@ impl ScenePipeline {
             far_tex,
             preview_tex,
             preview_out_tex,
+            still_tex,
             out_copy: false,
             near_format,
             far_format,

@@ -403,7 +403,7 @@ fn compose_mode_sections(
         Mode::Grid => Some(crate::i18n::text("settings-position-wall-card")),
         Mode::Sandy => Some(crate::i18n::text("settings-position-sandy-card")),
         Mode::Hand => Some(crate::i18n::text("settings-position-hand-card")),
-        Mode::Depth | Mode::Collection => None,
+        Mode::Depth | Mode::Collection | Mode::Wheel => None,
         Mode::Slices => Some(crate::i18n::text("settings-position-slices-card")),
     };
 
@@ -423,7 +423,9 @@ fn compose_mode_sections(
                 Mode::Hex | Mode::Grid => crate::i18n::text("settings-selector-composition-card"),
                 Mode::Sandy => crate::i18n::text("settings-selector-sandy-card"),
                 Mode::Hand => crate::i18n::text("settings-selector-hand-card"),
-                Mode::Slices => crate::i18n::text("settings-selector-slice-size-card"),
+                Mode::Slices | Mode::Wheel => {
+                    crate::i18n::text("settings-selector-slice-size-card")
+                }
                 Mode::Depth | Mode::Collection => unreachable!(),
             };
             let mut source = take_card(selector, source_title);

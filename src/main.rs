@@ -81,6 +81,7 @@ fn main() {
         libc::mallopt(libc::M_MMAP_THRESHOLD, MALLOC_MMAP_THRESHOLD);
     }
     init_startup_clock();
+    infrastructure::focus::remember_active();
 
     let args = parse_args(arguments);
     infrastructure::runtime::set_debug(args.debug);
@@ -148,6 +149,7 @@ fn main() {
 }
 
 pub fn hard_exit(code: i32) -> ! {
+    infrastructure::focus::restore_active();
     flush_obs_guards();
     unsafe { libc::_exit(code) }
 }

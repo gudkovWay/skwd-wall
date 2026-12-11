@@ -49,7 +49,7 @@ impl<'a> LayoutContext<'a> {
             Mode::Slices | Mode::Depth => self.params.slices.slice_h + SLICE_CHROME,
             Mode::Grid => self.params.grid.total_h() + GRID_CHROME,
             Mode::Hex => self.params.hex.content_h() + HEX_CHROME,
-            Mode::Sandy | Mode::Hand | Mode::Collection => {
+            Mode::Sandy | Mode::Hand | Mode::Collection | Mode::Wheel => {
                 (self.viewport.1 - OVERLAP_CHROME).max(OVERLAP_MIN)
             }
         }

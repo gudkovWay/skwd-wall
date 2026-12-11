@@ -42,6 +42,7 @@ impl ScenePipeline {
         near: &wgpu::Texture,
         far: &wgpu::Texture,
         preview: &wgpu::Texture,
+        still: &wgpu::Texture,
         sampler: &wgpu::Sampler,
     ) -> wgpu::BindGroup {
         let near_view = near.create_view(&wgpu::TextureViewDescriptor {
@@ -53,6 +54,10 @@ impl ScenePipeline {
             ..Default::default()
         });
         let preview_view = preview.create_view(&wgpu::TextureViewDescriptor {
+            dimension: Some(wgpu::TextureViewDimension::D2),
+            ..Default::default()
+        });
+        let still_view = still.create_view(&wgpu::TextureViewDescriptor {
             dimension: Some(wgpu::TextureViewDimension::D2),
             ..Default::default()
         });
@@ -76,6 +81,10 @@ impl ScenePipeline {
                 wgpu::BindGroupEntry {
                     binding: 4,
                     resource: wgpu::BindingResource::TextureView(&preview_view),
+                },
+                wgpu::BindGroupEntry {
+                    binding: 5,
+                    resource: wgpu::BindingResource::TextureView(&still_view),
                 },
             ],
         })

@@ -48,6 +48,9 @@ impl SceneCore {
         };
 
         self.period = None;
+        if self.mode != Mode::Wheel {
+            self.still_slot = None;
+        }
         let (natural, mut clip) = match self.mode {
             Mode::Slices => (self.rebuild_slices(&mut ctx, &mut sinks, entrance), None),
             Mode::Depth => (self.rebuild_depth(&mut ctx, &mut sinks, entrance), None),
@@ -65,6 +68,7 @@ impl SceneCore {
                 self.rebuild_hand(&mut ctx, &mut sinks, entrance);
                 (Some(self.screen_frame()), None)
             }
+            Mode::Wheel => (self.rebuild_wheel(&mut ctx, &mut sinks, entrance), None),
         };
         self.camera_jump = false;
         self.rebuild_flip_overlay(&mut ctx, sinks.instances, sinks.wanted);
@@ -185,7 +189,9 @@ impl SceneCore {
         {
             enqueue_far(ctx.pool, atlas, item, store_idx, true, self.direct_thumbnails);
         }
-        let (mode, uv_o, uv_s, layer) = if preview_idx == Some(store_idx) {
+        let (mode, uv_o, uv_s, layer) = if self.still_slot == Some(store_idx) {
+            (4u32, [0.0, 0.0], [1.0, 1.0], 0)
+        } else if preview_idx == Some(store_idx) {
             (3u32, [0.0, 0.0], [1.0, 1.0], 0)
         } else if let Some(id) = near_candidate.then(|| atlas.near.ready(store_idx)).flatten() {
             let (off, scale, layer) = AtlasMap::near_uv(id);

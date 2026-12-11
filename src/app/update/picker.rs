@@ -52,7 +52,7 @@ pub(super) fn mouse_moved(app: &mut App, x: f32, y: f32) -> Task<Message> {
             app.scene.hover = hit;
             app.scene.hand_pointer(x, y, hit);
         }
-        Mode::Depth | Mode::Grid | Mode::Collection => app.scene.hover = hit,
+        Mode::Depth | Mode::Grid | Mode::Collection | Mode::Wheel => app.scene.hover = hit,
     }
     if changed {
         app.scene.touch();

@@ -4,6 +4,11 @@ use super::BufPool;
 
 pub const PREVIEW_WIDTH: u32 = 640;
 pub const PREVIEW_HEIGHT: u32 = 360;
+/// The selected wallpaper at screen size for modes that show one card full-screen (the wheel):
+/// the thumbnail atlases are preview-sized and turn to mush when stretched across a monitor.
+pub const STILL_WIDTH: u32 = 2560;
+pub const STILL_HEIGHT: u32 = 1440;
+pub const TIER_STILL: u32 = 6;
 
 #[derive(Debug)]
 pub struct Upload {

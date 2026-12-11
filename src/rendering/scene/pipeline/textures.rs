@@ -73,6 +73,26 @@ pub(super) fn make_preview_texture(
     })
 }
 
+pub(super) fn make_still_texture(
+    device: &wgpu::Device,
+    format: wgpu::TextureFormat,
+) -> wgpu::Texture {
+    device.create_texture(&wgpu::TextureDescriptor {
+        label: Some("skwd still"),
+        size: wgpu::Extent3d {
+            width: crate::contracts::preview::STILL_WIDTH,
+            height: crate::contracts::preview::STILL_HEIGHT,
+            depth_or_array_layers: 1,
+        },
+        mip_level_count: 1,
+        sample_count: 1,
+        dimension: wgpu::TextureDimension::D2,
+        format,
+        usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
+        view_formats: &[],
+    })
+}
+
 pub(super) fn near_mip_levels(format: wgpu::TextureFormat) -> u32 {
     if format.is_compressed() { atlas::NEAR_MIPS } else { 1 }
 }

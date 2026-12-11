@@ -41,7 +41,7 @@ pub(super) fn wheel(app: &mut App, amount: f32) -> Task<Message> {
     app.scene.close_collection();
     arm_wheel(app);
     match app.scene.mode {
-        Mode::Slices | Mode::Depth | Mode::Sandy | Mode::Hand | Mode::Collection => {
+        Mode::Slices | Mode::Depth | Mode::Sandy | Mode::Hand | Mode::Collection | Mode::Wheel => {
             let steps = app.scene.slice_steps(amount);
             let ends = if steps == 0 { Ends::Stop } else { wheel_ends(app) };
             app.scene.slice_move(steps, app.library_session.filtered.len(), ends);

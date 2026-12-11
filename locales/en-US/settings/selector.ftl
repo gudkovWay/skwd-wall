@@ -281,6 +281,7 @@ settings-selector-depth-desc = Cards shrink toward the edges. As you scroll, art
 settings-selector-parallax-label = Image parallax
 settings-selector-parallax-desc = Shift artwork inside each card as it moves across the view. The image keeps moving through the visible edges.
 settings-selector-mode-collection = Collection
+settings-selector-mode-wheel = Wheel
 settings-selector-collection-desc = Browse a tilted stack with the wheel or arrow keys. Click a card to expand it; click again or press Escape to return. Press Enter to apply. Right-click for details.
 
 settings-selector-depth-height-label = Card height
